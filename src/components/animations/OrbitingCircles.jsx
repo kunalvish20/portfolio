@@ -39,6 +39,11 @@ export function OrbitingCircles({
               "--radius": radius,
               "--angle": angle,
               "--icon-size": `${iconSize}px`,
+              left: "50%",
+              top: "50%",
+              marginLeft: `${-iconSize / 2}px`,
+              marginTop: `${-iconSize / 2}px`,
+              animationDuration: `${calculatedDuration}s`,
             }}
             className={twMerge(
               `absolute flex size-[var(--icon-size)] transform-gpu animate-orbit items-center justify-center rounded-full ${

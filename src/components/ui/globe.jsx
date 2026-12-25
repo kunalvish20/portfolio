@@ -12,12 +12,12 @@ const GLOBE_CONFIG = {
   width: 800,
   height: 800,
   onRender: () => {},
-  devicePixelRatio: 2,
+  devicePixelRatio: 1.5,
   phi: 0,
   theta: 0.3,
   dark: 1,
   diffuse: 0.4,
-  mapSamples: 16000,
+  mapSamples: 12000,
   mapBrightness: 1.2,
   baseColor: [1, 1, 1],
   markerColor: [1, 1, 1],
@@ -37,8 +37,6 @@ const GLOBE_CONFIG = {
 };
 
 export function Globe({ className, config = GLOBE_CONFIG }) {
-  let phi = 0;
-  let width = 0;
   const canvasRef = useRef(null);
   const pointerInteracting = useRef(null);
   const pointerInteractionMovement = useRef(0);
@@ -66,29 +64,40 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
   };
 
   useEffect(() => {
+    const canvas = canvasRef.current;
+    let phi = 0;
+    let width = 1;
     const onResize = () => {
-      if (canvasRef.current) {
-        width = canvasRef.current.offsetWidth;
-      }
+      width = Math.max(1, canvas.offsetWidth);
     };
 
     window.addEventListener("resize", onResize);
     onResize();
 
-    const globe = createGlobe(canvasRef.current, {
+    const globe = createGlobe(canvas, {
       ...config,
-      width: width * 2,
-      height: width * 2,
+      width: Math.round(width * 1.5),
+      height: Math.round(width * 1.5),
       onRender: (state) => {
         if (!pointerInteracting.current) phi += 0.005;
         state.phi = phi + rs.get();
-        state.width = width * 2;
-        state.height = width * 2;
+        state.width = Math.round(width * 1.5);
+        state.height = Math.round(width * 1.5);
       },
     });
 
-    setTimeout(() => (canvasRef.current.style.opacity = "1"), 0);
+    // Spin only while the globe is on screen.
+    const observer = new IntersectionObserver(([entry]) => {
+      globe.toggle(entry.isIntersecting);
+    });
+    observer.observe(canvas);
+
+    const reveal = setTimeout(() => {
+      canvas.style.opacity = "1";
+    }, 0);
     return () => {
+      clearTimeout(reveal);
+      observer.disconnect();
       globe.destroy();
       window.removeEventListener("resize", onResize);
     };
@@ -103,9 +112,10 @@ export function Globe({ className, config = GLOBE_CONFIG }) {
     >
       <canvas
         className={twMerge(
-          "size-[30rem] opacity-0 transition-opacity duration-500 [contain:layout_paint_size]"
+          "block size-full opacity-0 transition-opacity duration-500 [contain:layout_paint_size]"
         )}
         ref={canvasRef}
+        aria-hidden="true"
         onPointerDown={(e) => {
           pointerInteracting.current = e.clientX;
           updatePointerInteraction(e.clientX);

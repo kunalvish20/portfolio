@@ -1,82 +1,78 @@
-import { useState } from "react";
-import emailjs from "@emailjs/browser";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence } from "motion/react";
 import Alert from "../components/ui/Alert";
 import { Particles } from "../components/animations/Particles";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
   const [isLoading, setIsLoading] = useState(false);
-  const [showAlert, setShowAlert] = useState(false);
-  const [alertType, setAlertType] = useState("success");
-  const [alertMessage, setAlertMessage] = useState("");
+  const [alert, setAlert] = useState(null);
+  const alertTimer = useRef(null);
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
+  useEffect(() => () => clearTimeout(alertTimer.current), []);
 
-  const showAlertMessage = (type, message) => {
-    setAlertType(type);
-    setAlertMessage(message);
-    setShowAlert(true);
-    setTimeout(() => {
-      setShowAlert(false);
-    }, 5000);
+  const showAlertMessage = (type, text) => {
+    clearTimeout(alertTimer.current);
+    setAlert({ type, text });
+    alertTimer.current = setTimeout(() => setAlert(null), 5000);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
     setIsLoading(true);
 
     try {
-      console.log("From submitted:", formData);
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.send(
         "service_wvmgzcn",
         "template_dzqkgi6",
         {
-          from_name: formData.name,
+          from_name: data.get("name"),
           to_name: "kunal",
-          from_email: formData.email,
+          from_email: data.get("email"),
           to_email: "temph07@gmail.com",
-          message: formData.message,
+          message: data.get("message"),
         },
         "8ITQSNcU9WaHduHQT"
       );
-      setIsLoading(false);
-      setFormData({ name: "", email: "", message: "" });
-      showAlertMessage("success", "You message has been sent!");
+      form.reset();
+      showAlertMessage("success", "Your message has been sent!");
     } catch (error) {
+      console.error("Contact form failed:", error);
+      showAlertMessage("danger", "Something went wrong. Please try again.");
+    } finally {
       setIsLoading(false);
-      console.log(error);
-      showAlertMessage("danger", "Somthing went wrong!");
     }
   };
 
   return (
-    <section id="contact" className="relative flex items-center c-space section-spacing">
+    <section id="contact" aria-labelledby="contact-heading" className="relative flex items-center c-space section-spacing">
       <Particles
         className="absolute inset-0 -z-50"
-        quantity={100}
+        quantity={200}
         ease={80}
         color={"#ffffff"}
-        refresh
       />
-      {showAlert && <Alert type={alertType} text={alertMessage} />}
+      <AnimatePresence>{alert && <Alert type={alert.type} text={alert.text} />}</AnimatePresence>
       <div className="flex flex-col items-center justify-center max-w-md p-5 mx-auto border border-white/10 rounded-2xl bg-primary">
         <div className="flex flex-col items-start w-full gap-5 mb-10">
-          <h2 className="text-heading">Let's Talk</h2>
+          <h2 id="contact-heading" className="text-heading">Let's Talk</h2>
           <p className="font-normal text-neutral-400">
-            Whether you're loking to build a new website, improve your existing
-            platform, or bring a unique project to life, I'm here to help
+            Whether you're looking to build a new website, improve your existing
+            platform, or bring a unique project to life, I'm here to help.
           </p>
         </div>
-        <form className="w-full" onSubmit={handleSubmit}>
+        <form
+          className="w-full"
+          method="post"
+          onSubmit={handleSubmit}
+          toolname="contact_kunal"
+          tooldescription="Send a message to Kunal Vishwakarma about a website, Shopify store, or web development project."
+        >
           {/* Name Input */}
           <div className="mb-5">
-            <label htmlFor="name" className="feild-label">
+            <label htmlFor="name" className="field-label">
               Full Name
             </label>
             <input
@@ -86,15 +82,14 @@ const Contact = () => {
               className="field-input field-input-focus"
               placeholder="John Doe"
               autoComplete="name"
-              value={formData.name}
-              onChange={handleChange}
+              toolparamdescription="Full name of the person sending the message"
               required
             />
           </div>
 
           {/* Email Input */}
           <div className="mb-5">
-            <label htmlFor="email" className="feild-label">
+            <label htmlFor="email" className="field-label">
               Email
             </label>
             <input
@@ -104,15 +99,14 @@ const Contact = () => {
               className="field-input field-input-focus"
               placeholder="JohnDoe@email.com"
               autoComplete="email"
-              value={formData.email}
-              onChange={handleChange}
+              toolparamdescription="Email address Kunal should reply to"
               required
             />
           </div>
 
-          {/* Message Textarea (FIXED: Removed type="text") */}
+          {/* Message Textarea */}
           <div className="mb-5">
-            <label htmlFor="message" className="feild-label">
+            <label htmlFor="message" className="field-label">
               Message
             </label>
             <textarea
@@ -121,9 +115,7 @@ const Contact = () => {
               rows="4"
               className="field-input field-input-focus"
               placeholder="Share your thoughts..."
-              autoComplete="message"
-              value={formData.message}
-              onChange={handleChange}
+              toolparamdescription="What the sender needs: project type, goals, and any timeline"
               required
             />
           </div>

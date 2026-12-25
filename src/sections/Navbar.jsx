@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 
 function Navigation({ isMobile, closeMenu }) {
   const linkVariants = {
@@ -27,7 +28,7 @@ function Navigation({ isMobile, closeMenu }) {
     <motion.ul 
       className={`nav-ul ${isMobile ? "flex flex-col space-y-4" : "hidden sm:flex space-x-8"}`}
       variants={containerVariants}
-      initial="hidden"
+      initial={isMobile ? "hidden" : false}
       animate="show"
     >
       {['home', 'about', 'work', 'contact'].map((item) => (
@@ -58,24 +59,12 @@ const Navbar = () => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 10);
     };
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const closeMenu = () => {
     setIsOpen(false);
-  };
-
-  const navVariants = {
-    hidden: { y: -100 },
-    visible: { 
-      y: 0,
-      transition: { 
-        type: "spring",
-        damping: 10,
-        stiffness: 100
-      }
-    }
   };
 
   const mobileMenuVariants = {
@@ -98,13 +87,10 @@ const Navbar = () => {
   };
 
   return (
-    <motion.div 
+    <header
       className={`fixed inset-x-0 z-50 w-full transition-all duration-300 ${
         scrolled ? "backdrop-blur-lg bg-black/30 py-1 shadow-lg" : "backdrop-blur-sm bg-transparent py-2"
       }`}
-      initial="hidden"
-      animate="visible"
-      variants={navVariants}
     >
       <div className="mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl">
         <div className="flex items-center justify-between h-16">
@@ -118,22 +104,27 @@ const Navbar = () => {
           </motion.a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden sm:flex">
+          <nav className="hidden sm:flex" aria-label="Main">
             <Navigation isMobile={false} />
           </nav>
 
           {/* Mobile menu button */}
           <motion.button
+            type="button"
             onClick={() => setIsOpen(!isOpen)}
-            className="flex cursor-pointer text-neutral-400 hover:text-white focus:outline-none sm:hidden"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
+            className="flex cursor-pointer p-2 -mr-2 text-neutral-400 hover:text-white sm:hidden"
             whileTap={{ scale: 0.9 }}
           >
             <motion.img
-              src={isOpen ? "assets/close.svg" : "assets/menu.svg"}
+              src={isOpen ? "/assets/close.svg" : "/assets/menu.svg"}
+              width="24"
+              height="24"
               className="w-6 h-6"
-              alt="toggle"
+              alt=""
               key={isOpen ? "close" : "menu"}
-              initial={{ rotate: 0, opacity: 0 }}
+              initial={false}
               animate={{ rotate: isOpen ? 180 : 0, opacity: 1 }}
               transition={{ duration: 0.3 }}
             />
@@ -151,13 +142,13 @@ const Navbar = () => {
             exit="hidden"
             variants={mobileMenuVariants}
           >
-            <nav className="px-2 pt-2 pb-4 space-y-2">
+            <nav aria-label="Mobile" className="px-2 pt-2 pb-4 space-y-2">
               <Navigation isMobile={true} closeMenu={closeMenu} />
             </nav>
           </motion.div>
         )}
       </AnimatePresence>
-    </motion.div>
+    </header>
   );
 };
 

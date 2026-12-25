@@ -16,14 +16,16 @@ const ReviewCard = ({ img, name, username, body }) => {
           className="rounded-full bg-white/10"
           width="32"
           height="32"
-          alt={`${name} profile picture`}
+          loading="lazy"
+          decoding="async"
+          alt=""
           src={img}
         />
         <div className="flex flex-col">
           <figcaption className="text-sm font-medium text-white">
             {name}
           </figcaption>
-          <p className="text-xs font-medium text-white/40">{username}</p>
+          <p className="text-xs font-medium text-white/60">{username}</p>
         </div>
       </div>
       <blockquote className="mt-2 text-sm">{body}</blockquote>

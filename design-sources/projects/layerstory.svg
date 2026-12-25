@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Layerstory project preview</title>
+  <desc id="desc">Illustrated desk decor with a lamp, calendar, and organizer.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#f7efe5"/>
+      <stop offset="1" stop-color="#d7bfa9"/>
+    </linearGradient>
+    <linearGradient id="lamp" x2="1" y2="1">
+      <stop stop-color="#fff4db"/>
+      <stop offset="1" stop-color="#e9aa69"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <circle cx="760" cy="110" r="205" fill="#fff9ef" opacity=".45"/>
+  <rect y="402" width="960" height="138" fill="#9f7357"/>
+  <rect y="396" width="960" height="12" fill="#6e4a39"/>
+  <rect x="140" y="250" width="230" height="146" rx="13" fill="#f9f4ec" stroke="#7c5a47" stroke-width="6"/>
+  <rect x="140" y="250" width="230" height="38" rx="12" fill="#a4755b"/>
+  <path d="M166 320h174M166 343h174M166 366h115" stroke="#ccb49e" stroke-width="11" stroke-linecap="round"/>
+  <path d="M604 303 656 143h98l52 160Z" fill="url(#lamp)" stroke="#78513e" stroke-width="6"/>
+  <rect x="689" y="303" width="15" height="91" rx="7" fill="#73503e"/>
+  <ellipse cx="697" cy="399" rx="104" ry="13" fill="#73503e"/>
+  <rect x="430" y="334" width="110" height="63" rx="9" fill="#bb8d6c" stroke="#78513e" stroke-width="5"/>
+  <path d="M453 334v-55M483 334v-78M513 334v-66" stroke="#78513e" stroke-width="8" stroke-linecap="round"/>
+  <text x="64" y="96" fill="#614333" font-family="Georgia, serif" font-size="57" font-weight="700">Layerstory</text>
+  <text x="67" y="133" fill="#795e4d" font-family="Arial, sans-serif" font-size="20" letter-spacing="3">STYLE YOUR SPACE</text>
+</svg>

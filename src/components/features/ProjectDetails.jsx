@@ -1,4 +1,5 @@
-import React from "react";
+import { useEffect, useId, useRef } from "react";
+import { useLenis } from "lenis/react";
 import { X } from "lucide-react";
 
 const ProjectDetails = ({
@@ -10,38 +11,69 @@ const ProjectDetails = ({
   href,
   closeModal,
 }) => {
+  const dialogRef = useRef(null);
+  const titleId = useId();
+  const lenis = useLenis();
+
+  // A native modal dialog handles focus, Escape and background content.
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    dialog.showModal();
+    return () => dialog.close();
+  }, []);
+
+  useEffect(() => {
+    lenis?.stop();
+    return () => lenis?.start();
+  }, [lenis]);
+
   return (
-    <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center px-4">
-      <div className="bg-neutral-900 p-6 rounded-lg max-w-xl w-full relative shadow-lg border border-neutral-700">
+    <dialog
+      ref={dialogRef}
+      aria-labelledby={titleId}
+      onCancel={(e) => {
+        e.preventDefault();
+        closeModal();
+      }}
+      onClick={(e) => e.target === e.currentTarget && closeModal()}
+      className="fixed inset-0 m-auto h-fit max-h-[90dvh] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg border border-neutral-700 bg-neutral-900 text-white shadow-lg backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+      data-lenis-prevent
+    >
+      <div className="relative p-6">
         <button
+          type="button"
           onClick={closeModal}
-          className="absolute top-4 right-4 text-gray-400 hover:text-white"
+          aria-label="Close project details"
+          className="absolute top-4 right-4 cursor-pointer p-1 text-gray-400 hover:text-white"
         >
-          <X size={20} />
+          <X size={20} aria-hidden="true" />
         </button>
 
-        <h2 className="text-xl font-bold text-white mb-3">{title}</h2>
+        <h3 id={titleId} className="mb-3 pr-8 text-xl font-bold text-white">{title}</h3>
 
         {image && (
           <img
             src={image}
-            alt={title}
+            alt={`${title} website preview`}
             className="w-full h-48 object-cover rounded-md mb-4 border border-neutral-800"
           />
         )}
 
         <p className="text-sm text-gray-300 mb-2">{description}</p>
 
-        {subDescription && (
-          <p className="text-sm text-gray-400 mb-4">{subDescription}</p>
+        {Array.isArray(subDescription) ? (
+          <ul className="mb-4 list-disc space-y-1 pl-5 text-sm text-gray-400">
+            {subDescription.map((point) => (
+              <li key={point}>{point}</li>
+            ))}
+          </ul>
+        ) : (
+          subDescription && <p className="text-sm text-gray-400 mb-4">{subDescription}</p>
         )}
 
         <div className="flex flex-wrap gap-2 mb-4">
           {tags?.map((tag) => (
-            <span
-              key={tag.id}
-              className="bg-gray-800 text-gray-300 text-xs px-2 py-1 rounded"
-            >
+            <span key={tag.id} className="bg-gray-800 text-gray-300 text-xs px-2 py-1 rounded">
               {tag.name}
             </span>
           ))}
@@ -54,11 +86,11 @@ const ProjectDetails = ({
             rel="noopener noreferrer"
             className="inline-block mt-2 text-blue-400 hover:underline text-sm"
           >
-            🔗 View Project ↗
+            <span aria-hidden="true">🔗</span> View Project <span aria-hidden="true">↗</span>
           </a>
         )}
       </div>
-    </div>
+    </dialog>
   );
 };
 

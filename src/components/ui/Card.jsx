@@ -1,12 +1,14 @@
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 const Card = ({ style, text, image, containerRef }) => {
   return image && !text ? (
     <motion.img
       className="absolute w-15 cursor-grab"
       src={image}
+      alt=""
       style={style}
       whileHover={{ scale: 1.05 }}
       drag
+      draggable={false}
       dragConstraints={containerRef}
       dragElastic={1}
     />

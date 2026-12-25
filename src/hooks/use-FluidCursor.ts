@@ -1,9 +1,16 @@
-const fluidCursor = () => {
-  const canvas = document.getElementById('fluid');
+// Stop simulating this many frames after the last movement (the ink has faded).
+const IDLE_FRAMES = 180;
+
+// Starts the effect on the given canvas and returns a cleanup function.
+const fluidCursor = (canvas) => {
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  let frame = 0;
+  let idleFrames = 0;
   resizeCanvas();
   let config = {
     SIM_RESOLUTION: 128,
-    DYE_RESOLUTION: 1440,
+    DYE_RESOLUTION: 1024,
     CAPTURE_RESOLUTION: 512,
     DENSITY_DISSIPATION: 3.5,
     VELOCITY_DISSIPATION: 2,
@@ -32,7 +39,9 @@ const fluidCursor = () => {
   }
   const pointers = [];
   pointers.push(new pointerPrototype());
-  const { gl, ext } = getWebGLContext(canvas);
+  const context = getWebGLContext(canvas);
+  if (!context) return () => {};
+  const { gl, ext } = context;
   if (!ext.supportLinearFiltering) {
     config.DYE_RESOLUTION = 256;
     config.SHADING = false;
@@ -51,6 +60,7 @@ const fluidCursor = () => {
       gl =
         canvas.getContext('webgl', params) ||
         canvas.getContext('experimental-webgl', params);
+    if (!gl) return null;
     let halfFloat;
     let supportLinearFiltering;
     if (isWebGL2) {
@@ -777,44 +787,6 @@ const fluidCursor = () => {
     target.texelSizeY = 1.0 / h;
     return target;
   }
-  function createTextureAsync(url) {
-    let texture = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
-    gl.texImage2D(
-      gl.TEXTURE_2D,
-      0,
-      gl.RGB,
-      1,
-      1,
-      0,
-      gl.RGB,
-      gl.UNSIGNED_BYTE,
-      new Uint8Array([255, 255, 255])
-    );
-    let obj = {
-      texture,
-      width: 1,
-      height: 1,
-      attach(id) {
-        gl.activeTexture(gl.TEXTURE0 + id);
-        gl.bindTexture(gl.TEXTURE_2D, texture);
-        return id;
-      },
-    };
-    let image = new Image();
-    image.onload = () => {
-      obj.width = image.width;
-      obj.height = image.height;
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
-    };
-    image.src = url;
-    return obj;
-  }
   function updateKeywords() {
     let displayKeywords = [];
     if (config.SHADING) displayKeywords.push('SHADING');
@@ -831,7 +803,15 @@ const fluidCursor = () => {
     applyInputs();
     step(dt);
     render(null);
-    requestAnimationFrame(update);
+    idleFrames += 1;
+    frame = idleFrames < IDLE_FRAMES ? requestAnimationFrame(update) : 0;
+  }
+  function wake() {
+    idleFrames = 0;
+    if (!frame) {
+      lastUpdateTime = Date.now();
+      frame = requestAnimationFrame(update);
+    }
   }
   function calcDeltaTime() {
     let now = Date.now();
@@ -1024,72 +1004,39 @@ const fluidCursor = () => {
     if (aspectRatio > 1) radius *= aspectRatio;
     return radius;
   }
-  window.addEventListener('mousedown', (e) => {
-    let pointer = pointers[0];
-    let posX = scaleByPixelRatio(e.clientX);
-    let posY = scaleByPixelRatio(e.clientY);
-    updatePointerDownData(pointer, -1, posX, posY);
-    clickSplat(pointer);
-  });
-  document.body.addEventListener('mousemove', function handleFirstMouseMove(e) {
-    let pointer = pointers[0];
-    let posX = scaleByPixelRatio(e.clientX);
-    let posY = scaleByPixelRatio(e.clientY);
-    let color = generateColor();
-    update();
-    updatePointerMoveData(pointer, posX, posY, color);
-    document.body.removeEventListener('mousemove', handleFirstMouseMove);
-  });
-  window.addEventListener('mousemove', (e) => {
-    let pointer = pointers[0];
-    let posX = scaleByPixelRatio(e.clientX);
-    let posY = scaleByPixelRatio(e.clientY);
-    let color = pointer.color;
-    updatePointerMoveData(pointer, posX, posY, color);
-  });
-  document.body.addEventListener(
-    'touchstart',
-    function handleFirstTouchStart(e) {
-      const touches = e.targetTouches;
-      let pointer = pointers[0];
-      for (let i = 0; i < touches.length; i++) {
-        let posX = scaleByPixelRatio(touches[i].clientX);
-        let posY = scaleByPixelRatio(touches[i].clientY);
-        update();
-        updatePointerDownData(pointer, touches[i].identifier, posX, posY);
-      }
-      document.body.removeEventListener('touchstart', handleFirstTouchStart);
-    }
-  );
-  window.addEventListener('touchstart', (e) => {
-    const touches = e.targetTouches;
-    let pointer = pointers[0];
-    for (let i = 0; i < touches.length; i++) {
-      let posX = scaleByPixelRatio(touches[i].clientX);
-      let posY = scaleByPixelRatio(touches[i].clientY);
-      updatePointerDownData(pointer, touches[i].identifier, posX, posY);
-    }
-  });
   window.addEventListener(
-    'touchmove',
+    'mousedown',
     (e) => {
-      const touches = e.targetTouches;
       let pointer = pointers[0];
-      for (let i = 0; i < touches.length; i++) {
-        let posX = scaleByPixelRatio(touches[i].clientX);
-        let posY = scaleByPixelRatio(touches[i].clientY);
-        updatePointerMoveData(pointer, posX, posY, pointer.color);
-      }
+      updatePointerDownData(
+        pointer,
+        -1,
+        scaleByPixelRatio(e.clientX),
+        scaleByPixelRatio(e.clientY)
+      );
+      clickSplat(pointer);
+      wake();
     },
-    false
+    { signal, passive: true }
   );
-  window.addEventListener('touchend', (e) => {
-    const touches = e.changedTouches;
-    let pointer = pointers[0];
-    for (let i = 0; i < touches.length; i++) {
-      updatePointerUpData(pointer);
-    }
-  });
+  let hasMoved = false;
+  window.addEventListener(
+    'mousemove',
+    (e) => {
+      let pointer = pointers[0];
+      let posX = scaleByPixelRatio(e.clientX);
+      let posY = scaleByPixelRatio(e.clientY);
+      if (!hasMoved) {
+        // Start from the real position instead of streaking in from a corner.
+        hasMoved = true;
+        updatePointerDownData(pointer, -1, posX, posY);
+        return;
+      }
+      updatePointerMoveData(pointer, posX, posY, pointer.color);
+      wake();
+    },
+    { signal, passive: true }
+  );
   function updatePointerDownData(pointer, id, posX, posY) {
     pointer.id = id;
     pointer.down = true;
@@ -1112,9 +1059,6 @@ const fluidCursor = () => {
     pointer.moved =
       Math.abs(pointer.deltaX) > 0 || Math.abs(pointer.deltaY) > 0;
     pointer.color = color;
-  }
-  function updatePointerUpData(pointer) {
-    pointer.down = false;
   }
   function correctDeltaX(delta) {
     let aspectRatio = canvas.width / canvas.height;
@@ -1181,8 +1125,8 @@ const fluidCursor = () => {
     else return { width: min, height: max };
   }
   function scaleByPixelRatio(input) {
-    const pixelRatio = window.devicePixelRatio || 1;
-    return Math.floor(input * pixelRatio);
+    // The effect is soft, so 1x is enough and keeps high-density screens smooth.
+    return Math.floor(input);
   }
   function hashCode(s) {
     if (s.length == 0) return 0;
@@ -1193,5 +1137,9 @@ const fluidCursor = () => {
     }
     return hash;
   }
+  return () => {
+    listeners.abort();
+    cancelAnimationFrame(frame);
+  };
 };
 export { fluidCursor };

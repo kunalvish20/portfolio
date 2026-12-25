@@ -1,4 +1,5 @@
-import { motion, useScroll, useSpring, useTransform } from "motion/react";
+import { useScroll, useSpring, useTransform } from "motion/react";
+import * as motion from "motion/react-m";
 
 const ParallaxBackground = () => {
   const { scrollYProgress } = useScroll();

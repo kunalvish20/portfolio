@@ -1,5 +1,5 @@
 import { FlipWords } from "../ui/FlipWords";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 
 const HeroText = () => {
   const words = ["Secure", "Modern", "Scalable"];

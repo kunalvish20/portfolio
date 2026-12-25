@@ -1,102 +1,67 @@
 import { FlipWords } from "./ui/FlipWords";
-import { motion } from "motion/react";
 
-const HeroText = () => {
-  const words = ["Secure", "Modern", "Scalable"];
-  const variants = {
-    hidden: { opacity: 0, x: -50 },
-    visible: { opacity: 1, x: 0 },
-  };
-  return (
-    <div className="z-10 text-center rounded-3xl bg-clip-text">
-      {/* Desktop View */}
-      <div className="flex-col hidden md:flex items-center">
-        <motion.h1
-          className="text-4xl font-medium"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1 }}
-        >
-          Hi I&apos;m Kunal Vishwakarma
-        </motion.h1>
-        <div className="flex flex-col items-center">
-          <motion.p
-            className="text-5xl font-medium text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.2 }}
-          >
-            A Developer <br /> Dedicated to Crafting
-          </motion.p>
-          <motion.div
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.5 }}
-          >
-            <FlipWords
-              words={words}
-              className="font-black text-white text-8xl"
-            />
-          </motion.div>
-          <motion.p
-            className="text-4xl font-medium text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.8 }}
-          >
-            Web Solutions
-          </motion.p>
-        </div>
+const words = ["Secure", "Modern", "Scalable"];
+
+const HeroText = () => (
+  <div className="z-10 max-w-full text-center rounded-3xl bg-clip-text">
+    <h1
+      className="mb-6 text-3xl font-medium sm:text-4xl md:mb-0"
+      data-hero-enter
+      style={{ "--hero-delay": "0s" }}
+    >
+      Hi, I&apos;m Kunal Vishwakarma
+    </h1>
+
+    {/* Desktop View */}
+    <div className="hidden flex-col items-center md:flex">
+      <p
+        className="text-5xl font-medium text-neutral-300"
+        data-hero-enter
+        style={{ "--hero-delay": "0.07s" }}
+      >
+        A Developer <br /> Dedicated to Crafting
+      </p>
+      <div data-hero-enter style={{ "--hero-delay": "0.14s" }}>
+        <FlipWords words={words} className="font-black text-white text-8xl" />
       </div>
-      {/* Mobile View */}
-      <div className="flex flex-col items-center space-y-6 md:hidden">
-        <motion.p
-          className="text-4xl font-medium"
-          variants={variants}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 1 }}
-        >
-          Hi,I&apos;m Kunal
-        </motion.p>
-        <div className="flex flex-col items-center">
-          <motion.p
-            className="text-5xl font-black text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.2 }}
-          >
-            Building
-          </motion.p>
-          <motion.div
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.5 }}
-          >
-            <FlipWords
-              words={words}
-              className="font-bold text-white text-7xl"
-            />
-          </motion.div>
-          <motion.p
-            className="text-4xl font-black text-neutral-300"
-            variants={variants}
-            initial="hidden"
-            animate="visible"
-            transition={{ delay: 1.8 }}
-          >
-            Web Applications
-          </motion.p>
-        </div>
-      </div>
+      <p
+        className="text-4xl font-medium text-neutral-300"
+        data-hero-enter
+        style={{ "--hero-delay": "0.21s" }}
+      >
+        Web Solutions
+      </p>
     </div>
-  );
-};
+
+    {/* Mobile View */}
+    <div className="flex max-w-full flex-col items-center md:hidden">
+      <p
+        className="text-5xl font-black text-neutral-300"
+        data-hero-enter
+        style={{ "--hero-delay": "0.07s" }}
+      >
+        Building
+      </p>
+      <div data-hero-enter style={{ "--hero-delay": "0.14s" }}>
+        <FlipWords words={words} className="font-bold text-white text-6xl sm:text-7xl" />
+      </div>
+      <p
+        className="text-3xl font-black text-neutral-300 sm:text-4xl"
+        data-hero-enter
+        style={{ "--hero-delay": "0.21s" }}
+      >
+        Web Applications
+      </p>
+    </div>
+
+    <p
+      data-hero-enter
+      style={{ "--hero-delay": "0.28s" }}
+      className="mx-auto mt-6 max-w-[22rem] px-3 text-xs font-medium leading-relaxed tracking-wide text-blue-100/80 sm:text-sm md:max-w-none md:text-base"
+    >
+      Shopify &amp; full-stack developer based in India
+    </p>
+  </div>
+);
 
 export default HeroText;

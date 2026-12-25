@@ -1,18 +1,18 @@
-import { motion, AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 const Alert = ({ type, text }) => {
-  const alertVarients = {
+  const alertVariants = {
     hidden: { opacity: 0, y: 50, scale: 0.8 },
     visible: { opacity: 1, y: 0, scale: 1 },
     exit: { opacity: 0, y: -50, scale: 0.8 },
   };
   return (
-    <AnimatePresence>
       <motion.div
+        role={type === "danger" ? "alert" : "status"}
         className="fixed z-50 flex items-center justify-center bottom-5 right-5"
         initial="hidden"
         animate="visible"
         exit="exit"
-        variants={alertVarients}
+        variants={alertVariants}
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
         <div
@@ -30,7 +30,6 @@ const Alert = ({ type, text }) => {
           <p className="mr-2 text-left">{text}</p>
         </div>
       </motion.div>
-    </AnimatePresence>
   );
 };
 

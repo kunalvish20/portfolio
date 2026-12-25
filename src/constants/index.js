@@ -1,4 +1,74 @@
+export const profile = {
+  name: "Kunal Vishwakarma",
+  siteUrl: "https://kunalvportfolio.vercel.app/",
+  email: "kunalvishwakarma2903@gmail.com",
+  jobTitle: "Shopify and Full-Stack Developer",
+  summary:
+    "Kunal Vishwakarma is a Shopify and full-stack web developer based in India and a Tech Lead at Creator Navigator. The work covers responsive e-commerce storefronts and React applications for clients worldwide.",
+  skills: [
+    "Shopify development",
+    "E-commerce websites",
+    "React",
+    "JavaScript",
+    "Node.js",
+    "Express",
+    "MongoDB",
+    "Tailwind CSS",
+    "GSAP",
+    "Full-stack web development",
+    "UI/UX design",
+  ],
+};
+
 export const myProjects = [
+  {
+    id: 7,
+    title: "Hazuku",
+    description:
+      "A streetwear storefront for graphic T-shirts and everyday fashion.",
+    subDescription:
+      "Explore themed collections, product details, and an online shopping experience.",
+    href: "https://hazuku.com/",
+    logo: "",
+    image: "/assets/projects/hazuku.webp",
+    tags: [{ id: 1, name: "E-commerce" }, { id: 2, name: "Fashion" }],
+  },
+  {
+    id: 8,
+    title: "Layerstory",
+    description:
+      "An online store for decor, desk accessories, and thoughtful gifts.",
+    subDescription:
+      "Browse lighting, calendars, organizers, and curated collections for home and workspaces.",
+    href: "https://www.layerstory.com/",
+    logo: "",
+    image: "/assets/projects/layerstory.webp",
+    tags: [{ id: 1, name: "E-commerce" }, { id: 2, name: "Home & Lifestyle" }],
+  },
+  {
+    id: 9,
+    title: "Janardhana Silk House",
+    description:
+      "An online shopping destination for Indian silk sarees and traditional wear.",
+    subDescription:
+      "Discover curated saree collections, fabrics, and accessories through a catalog built for easy browsing.",
+    href: "https://www.janardhanasilk.com/",
+    logo: "",
+    image: "/assets/projects/janardhan.webp",
+    tags: [{ id: 1, name: "E-commerce" }, { id: 2, name: "Fashion" }],
+  },
+  {
+    id: 10,
+    title: "The Reel Company",
+    description:
+      "A portfolio and services website for a video and content production company.",
+    subDescription:
+      "Showcases UGC, brand films, advertising, case studies, and a clear path to book a discovery call.",
+    href: "https://thereelcompany.in/",
+    logo: "",
+    image: "",
+    tags: [{ id: 1, name: "Portfolio" }, { id: 2, name: "Video Production" }],
+  },
   // {
   //   id: 1,
   //   title: "E-commerce Platform",
@@ -86,7 +156,7 @@ export const myProjects = [
     ],
     href: "https://kvtv.vercel.app/",
     logo: "",
-    image: "/assets/projects/kvtv.png",
+    image: "/assets/projects/kvtv.webp",
     tags: [
       {
         id: 1,
@@ -124,7 +194,7 @@ export const myProjects = [
     ],
     href: "https://masterone.vercel.app/",
     logo: "",
-    image: "/assets/projects/masterone.png",
+    image: "/assets/projects/masterone.webp",
     tags: [
       {
         id: 1,
@@ -161,7 +231,7 @@ export const myProjects = [
     ],
     href: "https://coderevieweee.netlify.app/",
     logo: "",
-    image: "/assets/projects/codereviewer.png",
+    image: "/assets/projects/codereviewer.webp",
     tags: [
       {
         id: 1,
@@ -261,7 +331,7 @@ export const experiences = [
   {
     title: "Software Engineer",
     job: "Globussoft Technologies",
-    date: "2024–Present",
+    date: "2024–2026",
     contents: [
       "Developing scalable full-stack applications using Node.js, Express, MongoDB, and React.",
       "Engineered APIs and backend logic for SaaS platforms and enterprise applications.",
@@ -270,14 +340,14 @@ export const experiences = [
     ],
   },
   {
-    title: "Full-Stack Developer",
-    job: "Personal Projects & Learning",
-    date: "2024–Present",
+    title: "Tech Lead",
+    job: "Creator Navigator",
+    date: "2026–Present",
     contents: [
-      "Building diverse web platforms such as multilingual news portals and matchmaking systems.",
-      "Experimenting with Three.js, shaders, canvas animations, and advanced React patterns.",
-      "Learning system design, cloud deployment, and backend infrastructure with a focus on performance.",
-      "Documenting and sharing open-source contributions and projects on GitHub and portfolio.",
+      "Lead the development team, guide team members through technical challenges, and support their growth through mentoring and code reviews.",
+      "Set technical direction, break down project goals into clear tasks, and help the team make sound implementation decisions.",
+      "Coordinate priorities, remove blockers, and keep delivery on track to meet project deadlines.",
+      "Maintain code quality and a collaborative workflow while delivering reliable, user-focused products.",
     ],
   },
 ];
@@ -330,5 +400,38 @@ export const reviews = [
     username: "@eve",
     body: "So glad I found this. It has changed the game for me.",
     img: "https://robohash.org/eve",
+  },
+];
+
+// Shown in the FAQ section and reused for structured data and llms.txt.
+export const faqs = [
+  {
+    question: "Who is Kunal Vishwakarma?",
+    answer:
+      "Kunal Vishwakarma is a Shopify and full-stack web developer based in India, currently working as a Tech Lead at Creator Navigator.",
+  },
+  {
+    question: "What does Kunal Vishwakarma build?",
+    answer:
+      "Shopify and e-commerce storefronts, React web applications, and full-stack products using Node.js, Express, and MongoDB, with responsive UI/UX design and animation.",
+  },
+  {
+    question: "Which projects has Kunal worked on?",
+    answer:
+      "E-commerce stores such as Hazuku, Layerstory, and Janardhana Silk House, the website of The Reel Company, and web apps including KVTV, Masterone, and Codereviewer.",
+  },
+  {
+    question: "What is Kunal's work experience?",
+    answer:
+      "Freelance frontend development and UI/UX design in 2023, Software Engineer at Globussoft Technologies from 2024 to 2026, and Tech Lead at Creator Navigator since 2026.",
+  },
+  {
+    question: "Is Kunal available for remote work?",
+    answer: "Yes. Kunal is based in India and open to remote work with clients worldwide.",
+  },
+  {
+    question: "How can I contact Kunal Vishwakarma?",
+    answer:
+      "Send a message through the contact form on this page or email kunalvishwakarma2903@gmail.com. Kunal is also on LinkedIn and WhatsApp.",
   },
 ];

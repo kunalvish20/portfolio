@@ -23,6 +23,7 @@ export default function Marquee({
         .map((_, i) => (
           <div
             key={i}
+            aria-hidden={i > 0 || undefined}
             className={twMerge(
               "flex shrink-0 justify-around [gap:var(--gap)]",
               vertical

@@ -1,50 +1,31 @@
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { gsap } from 'gsap';
+import { useState, useEffect } from 'react';
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
+import { useLenis } from 'lenis/react';
 
 const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const scrollTweenRef = useRef(null);
+  const lenis = useLenis();
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsVisible(window.scrollY > 300);
     };
 
-    window.addEventListener('scroll', toggleVisibility);
+    window.addEventListener('scroll', toggleVisibility, { passive: true });
     return () => window.removeEventListener('scroll', toggleVisibility);
   }, []);
 
   const scrollToTop = () => {
-    // Kill any existing scroll animation
-    if (scrollTweenRef.current) {
-      scrollTweenRef.current.kill();
-    }
-
-    const startY = window.pageYOffset;
-    
-    // Use GSAP for smooth scroll animation
-    scrollTweenRef.current = gsap.to({ value: startY }, {
-      value: 0,
-      duration: 1.2,
-      ease: 'power3.out',
-      onUpdate: function() {
-        window.scrollTo(0, this.targets()[0].value);
-      },
-      onComplete: () => {
-        scrollTweenRef.current = null;
-      }
-    });
+    if (lenis) lenis.scrollTo(0);
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   return (
     <AnimatePresence>
       {isVisible && (
         <motion.button
+          type="button"
           initial={{ opacity: 0, scale: 0, x: 20 }}
           animate={{ opacity: 1, scale: 1, x: 0 }}
           exit={{ opacity: 0, scale: 0, x: 20 }}

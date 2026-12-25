@@ -20,6 +20,10 @@ const Icon = ({ src, alt, size }) => (
   <img
     src={src}
     alt={alt}
+    loading="lazy"
+    width={size}
+    height={size}
+    decoding="async"
     style={{ width: size, height: size }} // Use style prop for dynamic sizing
     className="duration-200 rounded-sm hover:scale-110"
   />
@@ -59,19 +63,19 @@ export function Frameworks() {
     []
   );
 
-  const primaryIconSize = 40;
-  const secondaryIconSize = 25;
-  const secondaryRadius = 100;
-  const secondarySpeed = 2;
+  const primaryIconSize = 30;
+  const secondaryIconSize = 20;
+  const secondaryRadius = 58;
+  const secondarySpeed = 1.5;
 
   return (
-    <div className="relative flex h-[15rem] w-full flex-col items-center justify-center">
+    <div className="relative mx-auto flex size-[15rem] items-center justify-center rounded-full bg-[radial-gradient(circle,#17214a_0%,#0b1027_50%,transparent_72%)]">
       {/* Primary Orbiting Circles */}
-      <OrbitingCircles iconSize={primaryIconSize}>
-        {skills.map((skill) => (
+      <OrbitingCircles iconSize={primaryIconSize} radius={94} duration={38}>
+        {skills.slice(0, 8).map((skill) => (
           <Icon
             key={skill.fileName} // Use a more stable and unique key
-            src={`assets/logos/${skill.fileName}.svg`}
+            src={`/assets/logos/${skill.fileName}.svg`}
             alt={`${skill.name} logo`} // Add descriptive alt text
             size={primaryIconSize} // Pass size prop to Icon component
           />
@@ -86,15 +90,18 @@ export function Frameworks() {
         reverse
         speed={secondarySpeed}
       >
-        {[...skills].reverse().map((skill) => (
+        {skills.slice(8).map((skill) => (
           <Icon
             key={skill.fileName} // Use a more stable and unique key
-            src={`assets/logos/${skill.fileName}.svg`}
+            src={`/assets/logos/${skill.fileName}.svg`}
             alt={`${skill.name} logo`} // Add descriptive alt text
             size={secondaryIconSize} // Pass size prop to Icon component
           />
         ))}
       </OrbitingCircles>
+      <div className="pointer-events-none absolute grid size-14 place-items-center rounded-2xl border border-blue-300/20 bg-[#111a3d] text-sm font-bold tracking-tight text-blue-100 shadow-[0_0_32px_rgba(59,130,246,0.15)]">
+        KV
+      </div>
     </div>
   );
 }
