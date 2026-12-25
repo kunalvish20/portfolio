@@ -76,8 +76,6 @@ const Hero = () => {
 
         <div
           className="absolute bottom-16 inset-x-0 grid grid-cols-2 justify-items-center gap-x-2 gap-y-2 px-4 md:bottom-8 md:flex md:justify-center md:gap-8"
-          data-hero-enter
-          style={{ "--hero-delay": "0.35s" }}
         >
           {socialLinks.map((link) => (
             <motion.a
