@@ -27,6 +27,17 @@ const ProjectDetails = ({
     return () => lenis?.start();
   }, [lenis]);
 
+  const discussProject = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    closeModal();
+    // Scroll once the dialog has closed and the page can move again.
+    window.setTimeout(() => {
+      if (lenis) lenis.scrollTo("#contact", { offset: -80 });
+      else document.getElementById("contact")?.scrollIntoView();
+    }, 50);
+  };
+
   return (
     <dialog
       ref={dialogRef}
@@ -79,16 +90,25 @@ const ProjectDetails = ({
           ))}
         </div>
 
-        {href && (
+        <div className="mt-6 flex flex-wrap gap-3 text-sm">
+          {href && (
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-md bg-royal px-4 py-2 font-medium text-white transition-colors hover:bg-lavender"
+            >
+              View live project <span aria-hidden="true">↗</span>
+            </a>
+          )}
           <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block mt-2 text-blue-400 hover:underline text-sm"
+            href="#contact"
+            onClick={discussProject}
+            className="rounded-md border border-neutral-600 px-4 py-2 font-medium text-white transition-colors hover:border-neutral-400"
           >
-            <span aria-hidden="true">🔗</span> View Project <span aria-hidden="true">↗</span>
+            Discuss a similar project
           </a>
-        )}
+        </div>
       </div>
     </dialog>
   );

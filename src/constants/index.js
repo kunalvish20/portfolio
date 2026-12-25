@@ -25,18 +25,153 @@ export const profile = {
   ],
 };
 
+// Shown on the site in this order.
 export const myProjects = [
   {
-    id: 7,
-    title: "Hazuku",
+    id: 11,
+    title: "StudioLayer - Video Production Collaboration",
     description:
-      "A streetwear storefront for graphic T-shirts and everyday fashion.",
-    subDescription:
-      "Explore themed collections, product details, and an online shopping experience.",
+      "A collaborative cloud workspace where creative teams store, review, and share video and design work.",
+    subDescription: [
+      "Architected a Frame.io-inspired video collaboration workspace with timeline-based comments and frame-specific editor feedback.",
+      "Mapped timecoded cut instructions and revision requests to exact video moments, clarifying creative direction and production handoffs.",
+      "Unified Google Drive and MEGA video-source workflows with synchronized timeline references for centralized team collaboration.",
+    ],
+    href: "https://studio-layer-gamma.vercel.app/",
+    logo: "",
+    image: "/assets/projects/studiolayer.webp",
+    tags: [{ id: 1, name: "Next.js" }, { id: 2, name: "SaaS" }, { id: 3, name: "Video Collaboration" }],
+  },
+  {
+    id: 7,
+    title: "Hazuku - Shopify Fashion Store",
+    description:
+      "A Shopify streetwear store for graphic T-shirts and everyday fashion, designed for easy mobile shopping.",
+    subDescription: [
+      "Customized Shopify Liquid storefront sections, responsive product templates, and collection layouts.",
+      "Improved merchandising, payment and shipping touchpoints, and add-to-cart usability across mobile and desktop.",
+      "Refined conversion-focused customer journeys, supporting 30% sales growth.",
+    ],
     href: "https://hazuku.com/",
     logo: "",
     image: "/assets/projects/hazuku.webp",
-    tags: [{ id: 1, name: "E-commerce" }, { id: 2, name: "Fashion" }],
+    tags: [{ id: 1, name: "Shopify" }, { id: 2, name: "E-commerce" }, { id: 3, name: "Fashion" }],
+  },
+  {
+    id: 9,
+    title: "Janardhana Silk House - Shopify D2C Store",
+    description:
+      "A Shopify D2C store for Indian silk sarees and traditional wear, with mobile-first navigation and product discovery.",
+    subDescription: [
+      "Managed a Shopify storefront with mobile-first navigation, collection architecture, and product discovery improvements.",
+      "Strengthened merchandising through product storytelling, trust signals, clear CTAs, and a checkout with less friction.",
+      "Optimized shopping journeys and conversion funnels, contributing to a 30% uplift in online sales.",
+    ],
+    href: "https://www.janardhanasilk.com/",
+    logo: "",
+    image: "/assets/projects/janardhan.webp",
+    tags: [{ id: 1, name: "Shopify" }, { id: 2, name: "D2C" }, { id: 3, name: "Fashion" }],
+  },
+  {
+    id: 10,
+    title: "The Reel Company",
+    description:
+      "A portfolio and services website for a video and content production company.",
+    subDescription:
+      "Showcases UGC, brand films, advertising, case studies, and a clear path to book a discovery call.",
+    href: "https://thereelcompany.in/",
+    logo: "",
+    image: "",
+    tags: [{ id: 1, name: "Portfolio" }, { id: 2, name: "Video Production" }],
+  },
+  {
+    id: 12,
+    title: "SpaceStation - Coworking and Virtual Office Website",
+    description:
+      "A lead-focused website for a coworking and virtual office provider in Chhattisgarh.",
+    subDescription: [
+      "Presents virtual office plans, a professional business address, and GST and company registration support in clear sections.",
+      "Explains the process in three steps: submit company details, approve the draft, and receive the documents.",
+      "Keeps booking, call, and enquiry actions close to the plan details, supported by client names and ratings.",
+    ],
+    href: "https://www.spacestationcoworking.com/",
+    logo: "",
+    image: "/assets/projects/spacestation.webp",
+    tags: [{ id: 1, name: "Business Website" }, { id: 2, name: "Coworking" }, { id: 3, name: "Lead Generation" }],
+  },
+  {
+    id: 5,
+    title: "Masterone - Productivity One Stop Solution",
+    description:
+      "A full-stack productivity platform built with Next.js, TypeScript, Tailwind, and Clerk Auth—designed to give founders a fast and customizable all-in-one workspace.",
+    subDescription: [
+      "Masterone is a modern productivity hub built with Next.js and TypeScript, optimized for speed, security, and scalability.",
+      "It features a clean, responsive UI powered by Tailwind CSS for a smooth and customizable experience.",
+      "Clerk authentication ensures secure access, seamless onboarding, and role-based control for teams.",
+      "Designed for founders, it centralizes tasks, notes, and workflows into one powerful, efficient platform.",
+    ],
+    href: "https://masterone.vercel.app/",
+    logo: "",
+    image: "/assets/projects/masterone.webp",
+    tags: [
+      {
+        id: 1,
+        name: "Next.js",
+        path: "/assets/logos/wordpress.svg",
+      },
+      {
+        id: 2,
+        name: "Typescript",
+        path: "/assets/logos/html5.svg",
+      },
+      {
+        id: 3,
+        name: "Clerk",
+        path: "/assets/logos/css3.svg",
+      },
+      {
+        id: 4,
+        name: "MongoDB",
+        path: "/assets/logos/vitejs.svg",
+      },
+    ],
+  },
+  {
+    id: 4,
+    title: "Codereviewer - Ai Code Reviewer & Generator",
+    description:
+      "An AI-powered platform designed to review and generate code.",
+    subDescription: [
+      "Built a powerful AI analysis engine using Gemini Api for code review and generation.",
+      "Developed a real-time code reviewing system with contextual feedback and suggestion generation",
+      "Implemented a language-agnostic parsing system for easy codebase compatibility.",
+      "Optimized performance with distributed computing and efficient token processing.",
+    ],
+    href: "https://coderevieweee.netlify.app/",
+    logo: "",
+    image: "/assets/projects/codereviewer.webp",
+    tags: [
+      {
+        id: 1,
+        name: "React",
+        path: "/assets/logos/cplusplus.svg",
+      },
+      {
+        id: 2,
+        name: "Gsap",
+        path: "/assets/logos/csharp.svg",
+      },
+      {
+        id: 3,
+        name: "Git",
+        path: "/assets/logos/git.svg",
+      },
+      {
+        id: 4,
+        name: "Spline",
+        path: "/assets/logos/microsoft.svg",
+      },
+    ],
   },
   {
     id: 8,
@@ -51,28 +186,56 @@ export const myProjects = [
     tags: [{ id: 1, name: "E-commerce" }, { id: 2, name: "Home & Lifestyle" }],
   },
   {
-    id: 9,
-    title: "Janardhana Silk House",
+    id: 13,
+    title: "Livance - Coworking and Virtual Office Platform",
     description:
-      "An online shopping destination for Indian silk sarees and traditional wear.",
-    subDescription:
-      "Discover curated saree collections, fabrics, and accessories through a catalog built for easy browsing.",
-    href: "https://www.janardhanasilk.com/",
+      "A coworking and virtual office website for businesses in Delhi and Gurgaon, with online plans and workspace booking.",
+    subDescription: [
+      "Compares virtual office plans for company registration, GST registration, and business addresses with upfront pricing.",
+      "Lets visitors choose a centre and date for meeting rooms, day passes, and dedicated desks from the first screen.",
+      "Guides customers from plan selection to KYC, payment, and documents, with a separate member login.",
+    ],
+    href: "https://livance.co.in/",
     logo: "",
-    image: "/assets/projects/janardhan.webp",
-    tags: [{ id: 1, name: "E-commerce" }, { id: 2, name: "Fashion" }],
+    image: "/assets/projects/livance.webp",
+    tags: [{ id: 1, name: "Web Platform" }, { id: 2, name: "Coworking" }, { id: 3, name: "Online Booking" }],
   },
   {
-    id: 10,
-    title: "The Reel Company",
+    id: 3,
+    title: "KVTV - Movie Streaming Web App",
     description:
-      "A portfolio and services website for a video and content production company.",
-    subDescription:
-      "Showcases UGC, brand films, advertising, case studies, and a clear path to book a discovery call.",
-    href: "https://thereelcompany.in/",
+      "A modern, feature-rich movie and series streaming platform offering a highly interactive user experience.",
+    subDescription: [
+      "React Router handled client-side navigation for fast switching between content pages and seamless routing.",
+      "Context API managed dynamic state for personalized watchlists and viewing history across the application.",
+      "Tailwind CSS crafted responsive, cinematic UI with dynamic hero banners and accessible carousel components.",
+      "Integrated video player component supporting adaptive streaming (HLS/DASH) for optimized content delivery.",
+    ],
+    href: "https://kvtv.vercel.app/",
     logo: "",
-    image: "",
-    tags: [{ id: 1, name: "Portfolio" }, { id: 2, name: "Video Production" }],
+    image: "/assets/projects/kvtv.webp",
+    tags: [
+      {
+        id: 1,
+        name: "React",
+        path: "/assets/logos/blazor.svg",
+      },
+      {
+        id: 2,
+        name: "API Integration",
+        path: "/assets/logos/dotnetcore.svg",
+      },
+      {
+        id: 3,
+        name: "TailwindCSS",
+        path: "/assets/logos/sqlite.svg",
+      },
+      {
+        id: 4,
+        name: "Vite.js",
+        path: "/assets/logos/tailwindcss.svg",
+      },
+    ],
   },
   // {
   //   id: 1,
@@ -148,118 +311,6 @@ export const myProjects = [
   //     },
   //   ],
   // },
-  {
-    id: 3,
-    title: "KVTV - Movie Streaming Web App",
-    description:
-      "A modern, feature-rich movie and series streaming platform offering a highly interactive user experience.",
-    subDescription: [
-      "React Router handled client-side navigation for fast switching between content pages and seamless routing.",
-      "Context API managed dynamic state for personalized watchlists and viewing history across the application.",
-      "Tailwind CSS crafted responsive, cinematic UI with dynamic hero banners and accessible carousel components.",
-      "Integrated video player component supporting adaptive streaming (HLS/DASH) for optimized content delivery.",
-    ],
-    href: "https://kvtv.vercel.app/",
-    logo: "",
-    image: "/assets/projects/kvtv.webp",
-    tags: [
-      {
-        id: 1,
-        name: "React",
-        path: "/assets/logos/blazor.svg",
-      },
-      {
-        id: 2,
-        name: "API Integration",
-        path: "/assets/logos/dotnetcore.svg",
-      },
-      {
-        id: 3,
-        name: "TailwindCSS",
-        path: "/assets/logos/sqlite.svg",
-      },
-      {
-        id: 4,
-        name: "Vite.js",
-        path: "/assets/logos/tailwindcss.svg",
-      },
-    ],
-  },
-  
-  {
-    id: 5,
-    title: "Masterone - Productivity One Stop Solution",
-    description:
-      "A full-stack productivity platform built with Next.js, TypeScript, Tailwind, and Clerk Auth—designed to give founders a fast and customizable all-in-one workspace.",
-    subDescription: [
-      "Masterone is a modern productivity hub built with Next.js and TypeScript, optimized for speed, security, and scalability.",
-      "It features a clean, responsive UI powered by Tailwind CSS for a smooth and customizable experience.",
-      "Clerk authentication ensures secure access, seamless onboarding, and role-based control for teams.",
-      "Designed for founders, it centralizes tasks, notes, and workflows into one powerful, efficient platform.",
-    ],
-    href: "https://masterone.vercel.app/",
-    logo: "",
-    image: "/assets/projects/masterone.webp",
-    tags: [
-      {
-        id: 1,
-        name: "Next.js",
-        path: "/assets/logos/wordpress.svg",
-      },
-      {
-        id: 2,
-        name: "Typescript",
-        path: "/assets/logos/html5.svg",
-      },
-      {
-        id: 3,
-        name: "Clerk",
-        path: "/assets/logos/css3.svg",
-      },
-      {
-        id: 4,
-        name: "MongoDB",
-        path: "/assets/logos/vitejs.svg",
-      },
-    ],
-  },
-  {
-    id: 4,
-    title: "Codereviewer - Ai Code Reviewer & Generator",
-    description:
-      "An AI-powered platform designed to review and generate code.",
-    subDescription: [
-      "Built a powerful AI analysis engine using Gemini Api for code review and generation.",
-      "Developed a real-time code reviewing system with contextual feedback and suggestion generation",
-      "Implemented a language-agnostic parsing system for easy codebase compatibility.",
-      "Optimized performance with distributed computing and efficient token processing.",
-    ],
-    href: "https://coderevieweee.netlify.app/",
-    logo: "",
-    image: "/assets/projects/codereviewer.webp",
-    tags: [
-      {
-        id: 1,
-        name: "React",
-        path: "/assets/logos/cplusplus.svg",
-      },
-      {
-        id: 2,
-        name: "Gsap",
-        path: "/assets/logos/csharp.svg",
-      },
-      {
-        id: 3,
-        name: "Git",
-        path: "/assets/logos/git.svg",
-      },
-      {
-        id: 4,
-        name: "Spline",
-        path: "/assets/logos/microsoft.svg",
-      },
-    ],
-  },
   // {
   //   id: 6,
   //   title: "Online Learning Platform",
@@ -374,6 +425,8 @@ export const updates = [
     date: "2026-12-25",
     label: "25 December 2026",
     items: [
+      "New projects added: StudioLayer, SpaceStation, and Livance.",
+      "Demo reviews replaced with real client work and results.",
       "Work experience rewritten to match the latest resume.",
       "Faster page loading, with a lighter hero animation and smaller images.",
       "New FAQ section.",
@@ -383,54 +436,63 @@ export const updates = [
   },
 ];
 
-export const reviews = [
+// Real projects and results only. Client quotes can be added once clients share them.
+export const clientWork = [
   {
-    name: "Jack",
-    username: "@jack",
-    body: "I've never seen anything like this before. It's amazing. I love it.",
-    img: "https://robohash.org/jack",
+    name: "Janardhana Silk House",
+    detail: "janardhanasilk.com",
+    type: "Shopify D2C store",
+    body: "Mobile-first navigation, collection structure, and a smoother checkout, contributing to a 30% uplift in online sales.",
+    img: "/assets/clients/janardhana.webp",
   },
   {
-    name: "Jill",
-    username: "@jill",
-    body: "I don't know what to say. I'm speechless. This is amazing.",
-    img: "https://robohash.org/jill",
+    name: "Hazuku",
+    detail: "hazuku.com",
+    type: "Shopify fashion store",
+    body: "Custom Shopify Liquid sections, product templates, and a clearer path to cart, supporting 30% sales growth.",
+    img: "/assets/clients/hazuku.webp",
   },
   {
-    name: "John",
-    username: "@john",
-    body: "I'm at a loss for words. This is amazing. I love it.",
-    img: "https://robohash.org/john",
+    name: "StudioLayer",
+    detail: "studio-layer-gamma.vercel.app",
+    type: "SaaS product",
+    body: "Timeline comments, frame-specific feedback, and versions for video teams in one shared workspace.",
+    img: "/assets/clients/studiolayer.webp",
   },
   {
-    name: "Alice",
-    username: "@alice",
-    body: "This is hands down the best thing I've experienced. Highly recommend!",
-    img: "https://robohash.org/alice",
+    name: "The Reel Company",
+    detail: "thereelcompany.in",
+    type: "Video production website",
+    body: "UGC, brand films, and case studies presented with a clear path to book a discovery call.",
+    img: "/assets/clients/reelcompany.webp",
   },
   {
-    name: "Bob",
-    username: "@bob",
-    body: "Incredible work! The attention to detail is phenomenal.",
-    img: "https://robohash.org/bob",
+    name: "SpaceStation",
+    detail: "spacestationcoworking.com",
+    type: "Coworking website",
+    body: "Virtual office plans, a three-step process, and quick enquiry options for businesses in Chhattisgarh.",
+    img: "/assets/clients/spacestation.webp",
   },
   {
-    name: "Charlie",
-    username: "@charlie",
-    body: "This exceeded all my expectations. Absolutely stunning!",
-    img: "https://robohash.org/charlie",
+    name: "Livance",
+    detail: "livance.co.in",
+    type: "Workspace booking platform",
+    body: "Virtual office plans, meeting rooms, and day passes for Delhi and Gurgaon, with online booking.",
+    img: "/assets/clients/livance.webp",
   },
   {
-    name: "Dave",
-    username: "@dave",
-    body: "Simply breathtaking. The best decision I've made in a while.",
-    img: "https://robohash.org/dave",
+    name: "Layerstory",
+    detail: "layerstory.com",
+    type: "Home and lifestyle store",
+    body: "Decor, desk accessories, and gifts organized into collections that are easy to browse and shop.",
+    img: "",
   },
   {
-    name: "Eve",
-    username: "@eve",
-    body: "So glad I found this. It has changed the game for me.",
-    img: "https://robohash.org/eve",
+    name: "Creator Navigator D2C brand",
+    detail: "Lead Software Developer",
+    type: "Conversion-focused UX",
+    body: "Redesigned product discovery, purchase CTAs, and mobile checkout, with a 72% improvement in conversion performance.",
+    img: "",
   },
 ];
 
@@ -449,7 +511,7 @@ export const faqs = [
   {
     question: "Which projects has Kunal worked on?",
     answer:
-      "E-commerce stores such as Hazuku, Layerstory, and Janardhana Silk House, the website of The Reel Company, and web apps including KVTV, Masterone, and Codereviewer.",
+      "StudioLayer, a video production collaboration platform; Shopify and e-commerce stores such as Hazuku, Janardhana Silk House, and Layerstory; websites for The Reel Company, SpaceStation, and Livance; and web apps including Masterone, Codereviewer, and KVTV.",
   },
   {
     question: "What is Kunal's work experience?",

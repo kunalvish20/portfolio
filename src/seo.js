@@ -57,7 +57,7 @@ export const createJsonLd = (dateModified) => ({
           '@type': 'CreativeWork',
           name: project.title,
           url: project.href,
-          description: project.description,
+          description: `${project.description} ${text(project.subDescription)}`,
           keywords: project.tags.map((tag) => tag.name).join(', '),
           ...(project.image && { image: new URL(project.image, siteUrl).href }),
           contributor: { '@id': `${siteUrl}#person` },

@@ -31,7 +31,7 @@ const Project = ({
             </a>
           </h3>
           <p className="mt-2 max-w-2xl text-sm text-neutral-400">{description}</p>
-          <div className="flex gap-5 mt-2 text-sand">
+          <div className="flex flex-wrap gap-x-5 gap-y-2 mt-2 text-sand">
             {tags?.map((tag) => (
               <span key={tag.id} className="bg-neutral-800 px-2 py-1 rounded-md text-xs">
                 {tag.name}
