@@ -4,12 +4,17 @@ export const profile = {
   email: "kunalvishwakarma2903@gmail.com",
   jobTitle: "Shopify and Full-Stack Developer",
   summary:
-    "Kunal Vishwakarma is a Shopify and full-stack web developer based in India and a Tech Lead at Creator Navigator. The work covers responsive e-commerce storefronts and React applications for clients worldwide.",
+    "Kunal Vishwakarma is a Shopify and full-stack web developer based in India and a Lead Software Developer at Creator Navigator. The work covers responsive e-commerce storefronts and React applications for clients worldwide.",
   skills: [
     "Shopify development",
     "E-commerce websites",
+    "Shopify Liquid",
     "React",
+    "Next.js",
+    "TypeScript",
     "JavaScript",
+    "REST APIs",
+    "Technical SEO",
     "Node.js",
     "Express",
     "MongoDB",
@@ -316,38 +321,64 @@ export const mySocials = [
     icon: "/assets/socials/whatsApp.svg",
   },
 ];
+export const experienceIntro =
+  "Frontend-focused lead developer working with React.js, Next.js, and TypeScript on SaaS products and Shopify D2C storefronts, from UI/UX and API integration to performance and team delivery.";
+
+// Newest first. Keep this in line with the resume.
 export const experiences = [
   {
-    title: "Freelance Frontend Developer & UI/UX Designer",
-    job: "Self-Employed",
-    date: "2023",
-    contents: [
-      "Designed and developed responsive UIs for personal and client projects using Figma, Tailwind CSS, and React.",
-      "Built engaging frontend experiences with animations using GSAP and Framer Motion.",
-      "Created reusable UI component libraries and contributed to open-source design systems.",
-      "Focused on improving design thinking and user-centric workflows through freelance work.",
-    ],
-  },
-  {
-    title: "Software Engineer",
-    job: "Globussoft Technologies",
-    date: "2024–2026",
-    contents: [
-      "Developing scalable full-stack applications using Node.js, Express, MongoDB, and React.",
-      "Engineered APIs and backend logic for SaaS platforms and enterprise applications.",
-      "Collaborated with cross-functional teams to build features in a CI/CD environment.",
-      "Integrated AI tools, authentication systems, and real-time features in production apps.",
-    ],
-  },
-  {
-    title: "Tech Lead",
+    title: "Lead Software Developer",
     job: "Creator Navigator",
-    date: "2026–Present",
+    date: "Feb 2026 – Present",
     contents: [
-      "Lead the development team, guide team members through technical challenges, and support their growth through mentoring and code reviews.",
-      "Set technical direction, break down project goals into clear tasks, and help the team make sound implementation decisions.",
-      "Coordinate priorities, remove blockers, and keep delivery on track to meet project deadlines.",
-      "Maintain code quality and a collaborative workflow while delivering reliable, user-focused products.",
+      {
+        label: "Team leadership",
+        text: "Mentor developers, clear implementation blockers, and coordinate delivery milestones, enabling 20% faster feature completion while meeting project deadlines.",
+      },
+      {
+        label: "SaaS and storefront development",
+        text: "Direct responsive SaaS dashboards and D2C storefront interfaces built with React.js, Next.js, TypeScript, reusable components, and API-driven experiences.",
+      },
+      {
+        label: "Conversion-focused UX",
+        text: "Redesigned mobile product discovery, purchase CTAs, and checkout journeys for a D2C brand, with a 72% improvement in conversion performance.",
+      },
+    ],
+    skills: ["React.js", "Next.js", "TypeScript", "SaaS Dashboards", "D2C", "Checkout UX"],
+  },
+  {
+    title: "Website Developer",
+    job: "Globussoft Technology",
+    date: "2024 – Jan 2026",
+    contents: [
+      {
+        label: "React and Next.js websites",
+        text: "Delivered websites with React.js, Next.js, and Tailwind CSS, improving navigation and responsive experiences, associated with 25% higher user engagement.",
+      },
+      {
+        label: "API integration",
+        text: "Integrated third-party REST APIs and improved cross-browser behavior.",
+      },
+      {
+        label: "Shopify, WordPress, and SEO",
+        text: "Enhanced Shopify merchandising, WordPress technical SEO, and page performance.",
+      },
+    ],
+    skills: ["React.js", "Next.js", "Tailwind CSS", "REST APIs", "Shopify", "WordPress", "Technical SEO"],
+  },
+];
+
+// Shown on the /test page, newest first.
+export const updates = [
+  {
+    date: "2026-12-25",
+    label: "25 December 2026",
+    items: [
+      "Work experience rewritten to match the latest resume.",
+      "Faster page loading, with a lighter hero animation and smaller images.",
+      "New FAQ section.",
+      "Full page content, structured data, and llms.txt for search engines and AI assistants.",
+      "Contact form, menu, and project details improved for keyboard, screen reader, and AI agent use.",
     ],
   },
 ];
@@ -408,7 +439,7 @@ export const faqs = [
   {
     question: "Who is Kunal Vishwakarma?",
     answer:
-      "Kunal Vishwakarma is a Shopify and full-stack web developer based in India, currently working as a Tech Lead at Creator Navigator.",
+      "Kunal Vishwakarma is a Shopify and full-stack web developer based in India, currently working as a Lead Software Developer at Creator Navigator.",
   },
   {
     question: "What does Kunal Vishwakarma build?",
@@ -423,7 +454,7 @@ export const faqs = [
   {
     question: "What is Kunal's work experience?",
     answer:
-      "Freelance frontend development and UI/UX design in 2023, Software Engineer at Globussoft Technologies from 2024 to 2026, and Tech Lead at Creator Navigator since 2026.",
+      "Kunal has been a Lead Software Developer at Creator Navigator since February 2026. Before that, Kunal worked as a Website Developer at Globussoft Technology from 2024 to January 2026.",
   },
   {
     question: "Is Kunal available for remote work?",

@@ -50,17 +50,25 @@ const TimelineStep = ({ item, index, count, scrollYProgress }) => {
           <h3>{item.title}</h3>
           <p className="text-xl text-neutral-400">{item.job}</p>
         </div>
-        {item.contents.map((content) => (
-          <p className="mb-3 font-normal text-neutral-400" key={content}>
-            {content}
-          </p>
-        ))}
+        <ul className="space-y-4">
+          {item.contents.map(({ label, text }) => (
+            <li className="font-normal text-neutral-400" key={label}>
+              <strong className="block font-semibold text-neutral-200">{label}</strong>
+              {text}
+            </li>
+          ))}
+        </ul>
+        <ul aria-label="Skills used" className="mt-6 flex flex-wrap gap-2 text-sand">
+          {item.skills.map((skill) => (
+            <li key={skill} className="rounded-md bg-neutral-800 px-2 py-1 text-xs">{skill}</li>
+          ))}
+        </ul>
       </div>
     </article>
   );
 };
 
-export const Timeline = ({ data }) => {
+export const Timeline = ({ data, intro }) => {
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -115,6 +123,7 @@ export const Timeline = ({ data }) => {
         `}
       </style>
       <h2 id="experience-heading" className="text-heading">My Work Experience</h2>
+      {intro && <p className="mt-4 max-w-3xl subtext">{intro}</p>}
       <div className="relative pb-20">
         {data.map((item, index) => (
           <TimelineStep

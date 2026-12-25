@@ -36,6 +36,7 @@ export const createJsonLd = (dateModified) => ({
       jobTitle: profile.jobTitle,
       description: profile.summary,
       homeLocation: { '@type': 'Country', name: 'India' },
+      hasOccupation: { '@type': 'Occupation', name: experiences[0].title, skills: experiences[0].skills.join(', ') },
       worksFor: { '@type': 'Organization', name: 'Creator Navigator' },
       knowsAbout: profile.skills,
       sameAs: [
@@ -101,7 +102,7 @@ ${myProjects
 
 ## Work experience
 
-${experiences.map((job) => `- ${job.title}, ${job.job} (${job.date}): ${job.contents.join(' ')}`).join('\n')}
+${experiences.map((job) => `- ${job.title}, ${job.job} (${job.date}): ${job.contents.map((point) => point.text).join(' ')}`).join('\n')}
 
 ## FAQ
 

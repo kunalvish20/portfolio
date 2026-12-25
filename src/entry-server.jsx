@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
-import { renderToString } from 'react-dom/server'
+import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import App from './App.jsx'
+import Updates from './sections/Updates.jsx'
 
 export { createJsonLd, createLlmsTxt } from './seo.js'
 
@@ -10,3 +11,5 @@ export const render = () =>
       <App />
     </StrictMode>,
   )
+
+export const renderUpdates = () => renderToStaticMarkup(<Updates />)

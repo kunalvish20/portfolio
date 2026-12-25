@@ -634,7 +634,7 @@ const About = () => {
               animate={isInView ? { opacity: 1 } : {}}
               transition={{ delay: 0.8 }}
             >
-              I&apos;m a Shopify and full-stack web developer based in India and a Tech Lead at Creator Navigator. I build responsive e-commerce storefronts and React applications for clients worldwide.
+              I&apos;m a Shopify and full-stack web developer based in India and a Lead Software Developer at Creator Navigator. I build responsive e-commerce storefronts and React applications for clients worldwide.
             </motion.p>
           </div>
         </motion.div>
