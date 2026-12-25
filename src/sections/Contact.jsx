@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import Alert from "../components/ui/Alert";
 import { Particles } from "../components/animations/Particles";
+import { profile } from "../constants";
 
 const Contact = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -31,7 +32,7 @@ const Contact = () => {
           from_name: data.get("name"),
           to_name: "kunal",
           from_email: data.get("email"),
-          to_email: "temph07@gmail.com",
+          to_email: profile.email,
           message: data.get("message"),
         },
         "8ITQSNcU9WaHduHQT"
